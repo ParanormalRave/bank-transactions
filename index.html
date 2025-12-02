@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js"  type="module" defer ></script>
+    <script src="https://kit.fontawesome.com/bd40e7d740.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/esm/lucide.js"></script>
+    <title>Mini Bank Account</title>
+</head>
+<body>
+    <div class="popupcontainer"  id="popupcontainer">
+        <div class="popup">
+            <button class="exitbutton">x</button>
+            <h2> Account Name</h2>
+            <div class="divider"></div> 
+            <label for="accountname">Enter the Name of The Account :</label>
+            <div>
+                <div class="inputcontainer">
+                    <input type="text" name="accountname" class="input" id="acctnameinput" placeholder="John Doe" autocomplete="off">
+                    <button id="entername" class="btn">+</button>
+                </div>   
+                <small></small>
+            </div>
+        </div>
+    </div>
+
+        <div class="heading">
+            <div class="headingname">
+                <div class="imgcontain">
+                    <img src="./ravelogo.png" alt="ravelogo">
+                </div>
+                <h2>Welcome, <span id="username"></span></h2>
+            </div>
+            <div class="headingacctnum">
+                <p >Account Number : 6 0 <span class="acctnum"></span> <span class="acctnum"></span> <span class="acctnum"></span> <span class="acctnum"></span> <span class="acctnum" ></span> <span class="acctnum" id="acctnum8"></span> <span class="acctnum" id="acctnum9"></span> <span class="acctnum" id="acctnum10"></span></p>
+            </div>
+        </div>
+         <span class="divider"></span> 
+        <div class="acctdiv">
+            <h3>Account Balance</h3>
+            <div id="acctbalancediv">$ <span id="acctbalance">0.00</span> <span id="showaccnum"><i class="fa-solid fa-eye" id="eyecon"></i></span></div>
+        </div>
+            <div class="divider"></div> 
+            <h3>Transactions</h3>
+
+        <div> 
+            <div class="transactionflex">
+                <div id="depositdiv">
+                    <h4>Deposit</h4>
+                    <label for="deposit">Enter The Amount you Wish to Deposit:</label>
+                    <div class="inputcontainer">
+                    <input type="number" id="deposit" class="input inpageinput" placeholder="$4.34"><br> 
+                    <button type="button" class="btn" id="depositbtn">+</button>
+                    </div>
+                    <small id="errordeposit"></small>
+
+                </div>
+                <div id="withdrawdiv">
+                    <h4>Withdraw</h4>
+                    <label for="withdraw">Enter The Amount you wish to withdraw:</label>
+                    <div class="inputcontainer">
+                        <input type="number" id="withdraw" class="input inpageinput" placeholder="$5.90">
+                        <button type="button" class="btn" id="withdrawbtn">+</button>
+                    </div>
+                    <small id="errorwithdraw"></small>
+                </div>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div class="historyheading">
+            <h3>History</h3>
+            <span class="showhistory">
+                <i class="fa-solid fa-chevron-up"></i>
+            </span>
+        </div>
+        <div class="history">
+            <div class="historybuttons">
+                <button id="all" class="btn ">All</button>
+                <button id="withdrawshow" class="btn">Withdraw</button>
+                <button id="depositshow" class="btn">Deposit</button>
+            </div>
+        </div>
+    
+    
+</body>
+</html>
