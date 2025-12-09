@@ -21,7 +21,7 @@ const acctnum10 = document.querySelector('#acctnum10');
 const all = document.querySelector('#all');
 const withdrawshow = document.querySelector('#withdrawshow');
 const depositshow = document.querySelector('#depositshow');
-const icon = document.querySelector('.fa-solid fa-eye');
+const icon = document.querySelector('fa-eye');
 
 
 //for audio
@@ -30,12 +30,10 @@ let moneyaudio = new Audio('moneyentered.mp3');
 let withdrawaudio = new Audio('moneywithdraw.mp3');
 
 const acctnumarray = [];
-showaccnum.addEventListener('click', ()=>{
-    // showaccnum.classList.toggle('active');
-    // showaccnum.setAttribute("data-lucide", );
+    showaccnum.addEventListener('click', ()=>{
+    acctbalance.classList.toggle('blur');
     icon.classList.toggle("fa-eye");
     icon.classList.toggle("fa-eye-slash")
-    acctbalance.classList.toggle('blur');
 })
 
 
