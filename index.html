@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./style.css">
     <script src="./script.js"  type="module" defer ></script>
+    <link rel="stylesheet" href="./fontawesome-free-7.1.0-web/fontawesome-free-7.1.0-web/css/all.css">
     <script src="https://kit.fontawesome.com/bd40e7d740.js" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/esm/lucide.js"></script>
     <title>Mini Bank Account</title>
 </head>
 <body>
@@ -19,7 +19,7 @@
             <div>
                 <div class="inputcontainer">
                     <input type="text" name="accountname" class="input" id="acctnameinput" placeholder="John Doe" autocomplete="off">
-                    <button id="entername" class="btn">+</button>
+                    <button id="entername" class="btn"><i class="fa-solid fa-plus"></i></button>
                 </div>   
                 <small></small>
             </div>
@@ -40,30 +40,62 @@
          <span class="divider"></span> 
         <div class="acctdiv">
             <h3>Account Balance</h3>
-            <div id="acctbalancediv">$ <span id="acctbalance">0.00</span> <span id="showaccnum"><i class="fa-solid fa-eye" id="eyecon"></i></span></div>
+            <div id="acctbalancediv">$ <span id="acctbalance">0.00</span>
+                <span  id="showaccnum"><i class="fa-solid fa-eye" id="hideacc"></i>
+                <i class="fa-solid fa-eye-slash" id="show"></i></span> 
+            </div>
         </div>
             <div class="divider"></div> 
             <h3>Transactions</h3>
-
         <div> 
             <div class="transactionflex">
-                <div id="depositdiv" class="transactiondiv">
-                    <h4>Deposit</h4>
+                <div id="depositdiv">
+                    <div class="icons">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span id="depositdrop"> <i class="fa-solid fa-caret-down"></i></span>
+                    </div>
+                    <div  class="transactiondiv">
+                        <h4>Deposit</h4>
                     <label for="deposit">Enter The Amount you Wish to Deposit:</label>
                     <div class="inputcontainer">
-                    <input type="number" id="deposit" class="input inpageinput" placeholder="$4.34"><br> 
-                    <button type="button" class="btn" id="depositbtn">+</button>
+                        <input type="number" id="deposit" class="input inpageinput" placeholder="$4.34">
+                        <button type="button" class="btn" id="depositbtn"><i class="fa-solid fa-plus"></i></button>
                     </div>
                     <small id="errordeposit"></small>
+                    </div>
                 </div>
-                <div id="withdrawdiv" class="transactiondiv">
-                    <h4>Withdraw</h4>
+                <div id="transferdiv">
+                    <div class="icons">
+                        <i class="fa-solid fa-right-left"></i>
+                        <i class="fa-solid fa-caret-down transferdrop"></i>
+                    </div>
+                    <div class="transactiondiv">
+                            <h4>Transfer</h4>
+                        <label for="recieveraccnum">Enter The Reciver Account Number</label>
+                            <input type="number" class="input inpageinput" name="recieveraccnum" id="recieveraccnum" required maxlength="10" minlength="10">
+                            <small id="errortransferacc"></small>
+                        <label for="transferamount">Enter The Amount You wish to Transfer</label>
+                        <div class="inputcontainer">
+                            <input type="number" class="input" name="transferamount" id="transferamount" required>
+                            <small id="errortransfer"></small>
+                            <button class="btn" type="submit" id="transfer"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div id="withdrawdiv">
+                     <div class="icons">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                        <i class="fa-solid fa-caret-down withdrawdrop"></i>
+                    </div>
+                    <div class="transactiondiv">
+                            <h4>Withdraw</h4>
                     <label for="withdraw">Enter The Amount you wish to withdraw:</label>
                     <div class="inputcontainer">
                         <input type="number" id="withdraw" class="input inpageinput" placeholder="$5.90">
-                        <button type="button" class="btn" id="withdrawbtn">+</button>
+                        <button type="button" class="btn" id="withdrawbtn"><i class="fa-solid fa-plus"></i></button>
                     </div>
                     <small id="errorwithdraw"></small>
+                    </div>
                 </div>
             </div>
         </div>

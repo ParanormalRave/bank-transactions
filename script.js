@@ -9,6 +9,12 @@ const deposit = document.querySelector('#deposit');
 const withdraw = document.querySelector('#withdraw');
 const depositbtn = document.querySelector('#depositbtn');
 const withdrawbtn = document.querySelector('#withdrawbtn');
+const depositdrop = document.querySelector('#depositdrop');
+const depositdiv = document.querySelector('#depositdiv');
+const transferdrop = document.querySelector('.transferdrop');
+const transferdiv = document.querySelector('#transferdiv')
+const withdrawdrop = document.querySelector('.withdrawdrop');
+const withdrawdiv = document.querySelector('#withdrawdiv')
 const errordeposit = document.querySelector('#errordeposit');
 const errorwithdraw = document.querySelector('#errorwithdraw');
 const history = document.querySelector('.history');
@@ -22,6 +28,14 @@ const all = document.querySelector('#all');
 const withdrawshow = document.querySelector('#withdrawshow');
 const depositshow = document.querySelector('#depositshow');
 const icon = document.querySelector('fa-eye');
+const show = document.querySelector('#show');
+const hide = document.querySelector('#hideacc');
+const transferamount = document.querySelector("#transferamount");
+const recieveraccnum = document.querySelector("#recieveraccnum");
+const transfer = document.querySelector("#transfer");
+const errortransfer = document.querySelector("#errortransfer");
+const errortranseracc = document.querySelector('#errortransferacc');
+
 
 
 //for audio
@@ -32,8 +46,8 @@ let withdrawaudio = new Audio('moneywithdraw.mp3');
 const acctnumarray = [];
     showaccnum.addEventListener('click', ()=>{
     acctbalance.classList.toggle('blur');
-    icon.classList.toggle("fa-eye");
-    icon.classList.toggle("fa-eye-slash")
+    show.classList.toggle('hide')
+    hide.classList.toggle('cover');
 })
 
 
@@ -43,12 +57,20 @@ function trans(main, deposit){
 
 function trans2 (main, withdraw){
     const tran =  main - withdraw + '.00';
-    if(tran < 0){
-        alert('Insufficient Fund');
-        return acctbalance.textContent;
+    if(withdraw > main){
+        return "Insufficient Fund";
     }else{
         return tran;
     }
+}
+
+function trans3 (main, transfer){
+    if( transfer > main){
+        return "Insufficient Fund";
+    }else{
+        return main - transfer + '.00'
+    }
+
 }
 
 entername.addEventListener('click', ()=>{
@@ -58,12 +80,14 @@ entername.addEventListener('click', ()=>{
         acctnameinput.value = ''
         erroraudio.play();
     } else {
-        popupcontainer.style.display = 'none'
+        popupcontainer.style.display = 'none';
         username.append(acctnameinput.value);
+        username.textContent = username.textContent.toUpperCase();
         acctnum.forEach(num =>{
             const nums = Math.floor(Math.random() * 9) + 1;
             num.append(nums);
-            acctnumarray.push(nums);
+            localStorage.setItem('acctnumstorage', num.textContent);
+            acctnumarray.push(localStorage.getItem('acctnumstorage'));
             console.log(acctnumarray);
         })
     }
@@ -80,8 +104,21 @@ exitbutton.addEventListener('click', ()=>{
 
 const transactionhistory = {
     withdrawtrans : [],
-    deposittrans : []
+    deposittrans : [],
+    transfertrans : []
 }
+
+depositdrop.addEventListener('click', ()=>{
+    depositdiv.classList.toggle('divdropdown');
+})
+
+transferdrop.addEventListener('click', ()=>{
+    transferdiv.classList.toggle('divdropdown');
+})
+
+withdrawdrop.addEventListener('click', ()=>{
+    withdrawdiv.classList.toggle('divdropdown');
+})
 
 depositbtn.addEventListener('click', ()=>{
     if(deposit.value === ''){
@@ -93,11 +130,11 @@ depositbtn.addEventListener('click', ()=>{
         acctbalance.textContent = trans(x, y);
 
         const date = new Date();
-        const cleandate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}  ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`
+        const currrentdate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}  ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`
         const depositdiv = document.createElement('div');
         depositdiv.classList.add('historyrecords');
         const depositdetail = `Credit: 60XXXXX${acctnum8.textContent}${acctnum9.textContent}${acctnum10.textContent}; 
-        A deposit of $${x} on ${cleandate} ; Total Balance: $${acctbalance.textContent}`;
+        A deposit of $${x} on ${currrentdate} ; Total Balance: $${acctbalance.textContent}`;
         transactionhistory.withdrawtrans = depositdetail;
         depositdiv.append(transactionhistory.withdrawtrans);
         history.append(depositdiv);
@@ -115,6 +152,43 @@ depositbtn.addEventListener('click', ()=>{
 })
 
 
+transfer.addEventListener('click', ()=> {
+    if(transferamount.value === "" ){
+        errortransfer.textContent = 'Please enter Your amount';
+        erroraudio.play();
+    }
+    if(recieveraccnum.value === ""){
+        errortranseracc.textContent = "Please enter the acccount number of the receiver";
+        erroraudio.play();
+    }else{
+        let m = parseFloat(acctbalance.textContent.toString());
+        let t = parseFloat(transferamount.value.toString());
+
+        const date = new Date();
+        const currentdate = `${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}  ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`
+        if (trans3(m,t) === 'Insufficient Fund') {
+            const transferdiv = document.createElement('div');
+            transferdiv.classList.add('historyrecords');
+            const transferdetail = `Unsuccessful Transaction; Insufficient Funds at ${currentdate}`;
+            transactionhistory.transfertrans = transferdetail;
+            transferdiv.append(transactionhistory.transfertrans);
+            history.append(transferdiv);
+            recieveraccnum.value = "";
+            transferamount.value = "";
+        } else {
+            const transferdiv = document.createElement('div');
+            transferdiv.classList.add('historyrecords');
+            const transferdetail = `Debit: 60XXXXX${acctnum8.textContent}${acctnum9.textContent}${acctnum10.textContent};
+            A transfer of $${t} on ${currentdate} to ${recieveraccnum.value} ; Total Balance: $${trans3(m,t)}`;
+            transactionhistory.transfertrans = transferdetail;
+            transferdiv.append(transactionhistory.transfertrans);
+            history.append(transferdiv)
+            recieveraccnum.value = "";
+            transferamount.value = "";
+        }
+    }
+})
+
 withdrawbtn.addEventListener('click', ()=>{
     if (withdraw.value === '') {
         errorwithdraw.textContent = 'Please enter the amount you wish to withdraw';
@@ -124,25 +198,25 @@ withdrawbtn.addEventListener('click', ()=>{
         z = parseFloat(z.toString());
         let t = acctbalance.textContent
         t = parseFloat(t.toString());
-        acctbalance.textContent = trans2(t, z);
         const date = new Date();
-        const cleandate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}     ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
-        if(acctbalance.textContent === 'Insufficient Fund'){
-             const withdrawdiv = document.createElement('div');
+        const currrentdate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}     ${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}`;
+        if(trans2(t,z) === 'Insufficient Fund'){
+            const withdrawdiv = document.createElement('div');
             withdrawdiv.classList.add('historyrecords')
-            let withdrawdetail = `Unsuccessful Transaction;Insufficient Fund at ${cleandate}`;
+            let withdrawdetail = `Unsuccessful Transaction; Insufficient Fund at ${currrentdate}`;
             transactionhistory.withdrawtrans = withdrawdetail;
-            withdrawdiv.append(transactionhistory.withdrawtrans)
-            history.append(withdrawdiv)
+            withdrawdiv.append(transactionhistory.withdrawtrans);
+            history.append(withdrawdiv);
             withdraw.value = '';
         }else{
             const withdrawdiv = document.createElement('div');
             withdrawdiv.classList.add('historyrecords');
             const withdrawdetail = `Debit: 60XXXXX${acctnum8.textContent}${acctnum9.textContent}${acctnum10.textContent};
-            A withdraw of $${z} at ${cleandate}; Total Balance: $${acctbalance.textContent}`;
+            A withdraw of $${z} at ${currrentdate}; Total Balance: $${trans2(t,z)}`;
             transactionhistory.withdrawtrans = withdrawdetail;
             withdrawdiv.append(transactionhistory.withdrawtrans)
             history.append(withdrawdiv)
+            acctbalance.textContent = trans2(t, z);
             withdrawaudio.play();
             withdraw.value = '';
             all.addEventListener('click', ()=>{
